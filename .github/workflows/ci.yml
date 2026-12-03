@@ -41,3 +41,28 @@ jobs:
 
       - name: Ejecutar pruebas
         run: npm test
+
+  contratos:
+    name: Pruebas de contrato
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Obtener el código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Contrato del consumidor (Productos)
+        run: |
+          npm ci
+          npm run test:contract
+        working-directory: productos
+
+      - name: Verificación del proveedor (Inventario)
+        run: |
+          npm ci
+          npm run test:contract
+        working-directory: inventario
